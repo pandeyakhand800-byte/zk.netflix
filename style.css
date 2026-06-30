@@ -1,0 +1,579 @@
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background-color: #000;
+  color: #fff;
+}
+
+.main {
+  background-image: url("assets/image/image_files/photo.jpg");
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  position: relative;
+  min-height: 80vh;
+}
+
+.main .box {
+  min-height: 80vh;
+  width: 100%;
+  opacity: 0.33;
+  background-color: black;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+nav {
+  width: min(1200px, 100%);
+  margin: 0 auto;
+  padding: 16px 4%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  position: relative;
+  z-index: 10;
+}
+
+nav .logo img {
+  width: 120px;
+  display: block;
+}
+
+.nav-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+.nav-button {
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  padding: 10px 16px;
+  border-radius: 4px;
+  min-width: 110px;
+}
+
+.nav-button.secondary {
+  background-color: rgba(0, 0, 0, 0.64);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+}
+
+.nav-button.primary {
+  background-color: #e50914;
+  color: #fff;
+}
+
+.hero {
+  min-height: 80vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  color: white;
+  position: relative;
+  text-align: center;
+  padding: 120px 4% 60px;
+  z-index: 1;
+}
+
+.hero-line {
+  display: block;
+  margin: 0 auto;
+  max-width: 760px;
+}
+
+.hero-line-1 {
+  font-weight: 700;
+  font-size: clamp(2.2rem, 6vw, 4rem);
+  line-height: 1.05;
+}
+
+.hero-line-2 {
+  font-weight: 900;
+  font-size: clamp(3rem, 8vw, 5rem);
+  letter-spacing: 0.04em;
+}
+
+.hero-copy {
+  font-size: clamp(1rem, 2vw, 1.3rem);
+  margin-top: 18px;
+  opacity: 0.92;
+}
+
+.hero-actions {
+  margin-top: 28px;
+}
+
+.cta-button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.1rem;
+  font-weight: 700;
+  background-color: #e50914;
+  color: white;
+  margin: 0 auto;
+  padding: 16px 28px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  min-width: 220px;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.cta-button:hover {
+  transform: translateY(-1px);
+  background-color: #f40612;
+}
+
+.netflix-divider-section {
+  position: relative;
+  width: 100%;
+  height: 180px; 
+  background-color: #000000; /* Pure black base */
+  overflow: hidden; /* Clips the giant circle layout tightly */
+}
+
+/* The corrected curved arc and glow */
+.netflix-glow-line {
+  position: absolute;
+  top: 0; 
+  left: 50%;
+  transform: translateX(-50%);
+  
+  width: 150%; 
+  height: 150px;
+  border-radius: 50% 50% 0 0;
+  
+  /* The sharp red line at the top */
+  border-top: 4px solid rgba(229, 9, 20, 1); 
+  box-shadow: 0px -6px 20px rgba(229, 9, 20, 0.6); 
+  
+  /* FIXED: The gradient now aggressively forces solid black (#000) 
+     halfway down, masking anything behind it completely */
+  background: radial-gradient(
+    ellipse at top, 
+    rgba(29, 38, 113, 0.7) 0%, 
+    rgba(14, 18, 53, 0.5) 30%,
+    #000000 60%, 
+    #000000 100%
+  );
+}
+/* Container for the entire section */
+.trending-section {
+  padding: 20px 4%;
+  background-color: #000;
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  color: #fff;
+}
+
+/* Heading style */
+.trending-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 15px;
+  margin-top: 0;
+}
+
+/* Horizontal scrolling row layout */
+.trending-row {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  padding: 10px 0 20px 0;
+}
+
+/* Hide scrollbars across different browsers */
+.trending-row::-webkit-scrollbar {
+  display: none;
+}
+.trending-row {
+  -ms-overflow-style: none;  
+  scrollbar-width: none;  
+}
+
+/* Card setup containing the number and image wrapper */
+.trending-card {
+  position: relative;
+  display: flex;
+  align-items: flex-end; 
+  min-width: 200px; 
+  height: 220px;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+/* Subtle hover pop effect */
+.trending-card:hover {
+  transform: scale(1.05);
+}
+
+/* Netflix Hollow Number Style */
+.rank-number {
+  font-size: 140px;
+  font-weight: 900;
+  line-height: 0.8;
+  color: #000000; /* Matches background */
+  -webkit-text-stroke: 4px #5c5c5c; /* Sharp gray/white border */
+  position: absolute;
+  left: -5px;
+  bottom: -10px;
+  z-index: 1;
+  user-select: none;
+}
+
+/* The frame that holds the poster */
+.poster-container {
+  width: 140px;
+  height: 200px;
+  margin-left: auto; /* Aligns the card element to the right side */
+  position: relative;
+  z-index: 2; /* Forces poster to sit on top of the number layer */
+  border-radius: 6px;
+  overflow: hidden;
+  background-color: #222; /* Fallback dark block before image loads */
+}
+
+/* Responsive image style inside frame */
+.poster-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* Container Layout */
+.reasons-container {
+  background-color: #000000;
+  color: #ffffff;
+  padding: 40px 4%;
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+}
+
+.reasons-heading {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 24px;
+}
+
+/* Responsive Grid System */
+.reasons-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+/* Netflix Gradient Cards */
+.reason-card {
+  /* This gradient matches the subtle dark blue-to-purple background tint */
+  background: linear-gradient(135deg, #131527 0%, #19121d 100%);
+  border-radius: 16px;
+  padding: 24px;
+  min-height: 280px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.card-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-top: 0;
+  margin-bottom: 16px;
+  line-height: 1.2;
+}
+
+.card-text {
+  font-size: 1rem;
+  color: #cbcbcb;
+  line-height: 1.5;
+  margin: 0;
+  padding-bottom: 60px; /* Leaves space so text never collides with the icons */
+}
+
+/* Bottom Right Icon Positioning */
+.icon-wrapper {
+  position: absolute;
+  bottom: 24px;
+  right: 24px;
+  width: 70px;
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card-icon {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+@media (max-width: 768px) {
+  nav {
+    justify-content: space-between;
+    padding: 14px 4%;
+  }
+
+  .nav-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+
+  .hero {
+    padding: 100px 4% 50px;
+  }
+
+  .hero-copy {
+    margin-top: 14px;
+  }
+
+  .cta-button {
+    width: 100%;
+    max-width: 320px;
+  }
+
+  .trending-row {
+    gap: 14px;
+    padding: 10px 0 16px;
+  }
+
+  .trending-card {
+    min-width: 160px;
+    height: 200px;
+  }
+
+  .rank-number {
+    font-size: 110px;
+    left: -8px;
+    bottom: -10px;
+  }
+}
+
+@media (max-width: 480px) {
+  nav {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .nav-actions {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .hero {
+    padding: 80px 4% 40px;
+  }
+
+  .hero-line-1,
+  .hero-line-2 {
+    font-size: clamp(2rem, 10vw, 3rem);
+  }
+
+  .hero-copy {
+    font-size: 1rem;
+  }
+
+  .cta-button {
+    width: 100%;
+    padding: 14px 18px;
+  }
+}
+/* Base wrapper setup */
+body {
+  background-color: #000;
+  margin: 0;
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  color: #fff;
+}
+
+.netflix-bottom-section {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 5%;
+  box-sizing: border-box;
+}
+
+/* --- FAQ Section --- */
+.faq-heading {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 24px;
+}
+
+.faq-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.faq-item {
+  background-color: #2d2d2d; /* Netflix dark grey block */
+  margin-bottom: 8px;
+  padding: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  transition: background-color 0.25s ease;
+}
+
+.faq-item:hover {
+  background-color: #414141; /* Slightly lighter grey on hover */
+}
+
+.faq-question {
+  font-size: 1.5rem;
+  font-weight: 400;
+}
+
+.faq-icon {
+  width: 36px;
+  height: 36px;
+}
+
+/* --- Sign-up Button --- */
+.signup-container {
+  margin-top: 40px;
+  margin-bottom: 60px;
+}
+
+.finish-signup-btn {
+  background-color: #e50914; /* Netflix Red */
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  padding: 12px 24px;
+  font-size: 1.5rem;
+  font-weight: 500;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  transition: background-color 0.2s ease;
+}
+
+.finish-signup-btn:hover {
+  background-color: #c11119; /* Darker red on hover */
+}
+
+.chevron-icon {
+  width: 24px;
+  height: 24px;
+}
+
+/* --- Footer Section --- */
+.netflix-footer {
+  color: rgba(255, 255, 255, 0.7); /* Subtle grey text */
+  font-size: 0.875rem;
+  margin-top: 50px;
+}
+
+.footer-top {
+  margin-bottom: 30px;
+}
+
+.footer-link {
+  color: rgba(255, 255, 255, 0.7);
+  text-decoration: underline;
+  transition: color 0.2s ease;
+}
+
+.footer-link:hover {
+  color: #fff; /* Brightens on hover */
+}
+
+.footer-links-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr); /* 4 columns */
+  gap: 16px;
+  margin-bottom: 40px;
+}
+
+.footer-col {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px; /* Spacing between links vertically */
+}
+
+/* --- Language Selector --- */
+.language-selector {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 4px;
+  background-color: rgba(0, 0, 0, 0.5);
+  padding: 6px 30px 6px 12px;
+  margin-bottom: 24px;
+}
+
+.lang-icon {
+  width: 16px;
+  height: 16px;
+  margin-right: 8px;
+  pointer-events: none;
+}
+
+.lang-dropdown {
+  background: transparent;
+  color: #fff;
+  border: none;
+  font-size: 1rem;
+  appearance: none; /* Removes default browser dropdown arrow */
+  -webkit-appearance: none;
+  cursor: pointer;
+  outline: none;
+}
+
+.lang-dropdown option {
+  background-color: #333;
+  color: #fff;
+}
+
+/* Custom dropdown arrow to match Netflix */
+.language-selector::after {
+  content: '▼';
+  font-size: 0.7rem;
+  color: #fff;
+  position: absolute;
+  right: 12px;
+  pointer-events: none;
+}
+
+.footer-country {
+  margin: 0;
+  font-size: 0.875rem;
+}
+
+/* --- Responsive Layout adjustments --- */
+@media (max-width: 768px) {
+  .footer-links-grid {
+    grid-template-columns: repeat(2, 1fr); /* Swaps to 2 columns on mobile */
+  }
+  
+  .faq-question {
+    font-size: 1.2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .footer-links-grid {
+    grid-template-columns: 1fr; /* Swaps to 1 column on very small screens */
+  }
+}
